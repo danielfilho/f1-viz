@@ -84,9 +84,16 @@ main > section { padding: 0 var(--pad); max-width: calc(var(--max) + 2 * var(--p
 .hero .team-line i { width: 40px; height: 4px; border-radius: 2px; }
 .hero .lede { max-width: 54ch; color: var(--ink-2); font-size: 17px; margin: 22px 0 0; text-wrap: pretty; }
 .hero .lede strong { color: var(--ink); font-weight: 600; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-.stat { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); }
-.stat:not(:nth-child(3n + 1)) { padding-left: 16px; border-left: 1px solid var(--line); }
+/* Glass panel so the stats read cleanly over the outlined year behind them. */
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden;
+  background: rgb(17 17 19 / .55); border: 1px solid rgb(255 255 255 / .08); border-radius: 14px;
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 20px 50px -20px rgb(0 0 0 / .6);
+}
+.stat { padding: 18px 20px; }
+.stat:nth-child(-n + 3) { border-bottom: 1px solid rgb(255 255 255 / .07); }
+.stat:not(:nth-child(3n + 1)) { border-left: 1px solid rgb(255 255 255 / .07); }
 .stat .v { font-size: clamp(34px, 4vw, 54px); font-weight: 700; line-height: 1; font-variation-settings: 'wdth' 80; font-feature-settings: 'tnum'; }
 .stat .v small { font-size: .4em; color: var(--mute); font-weight: 500; margin-left: 4px; }
 .stat .k { font-size: 12px; color: var(--mute); margin-top: 8px; text-transform: uppercase; letter-spacing: .08em; }
@@ -361,6 +368,9 @@ body.is-loading .sw-year { animation: pulse 1s infinite; }
   .strip-name b, .strip-name .pos { font-size: 12px; }
   .strip-total { font-size: 11px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat { padding: 14px 12px; }
+  .stat .k { font-size: 11px; letter-spacing: .04em; }
+  .stat:last-child .v { font-size: 22px; padding-top: 8px; overflow-wrap: anywhere; }
   .ch-head { grid-template-columns: 1fr; }
   .ch-num { padding-top: 0; }
   .odds-grid { padding: 14px; }
