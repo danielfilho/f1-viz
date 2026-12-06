@@ -54,7 +54,12 @@ svg text { fill: currentColor; font-family: var(--sans); }
 .season-switch { display: flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 14px; }
 .season-switch button { background: var(--bg-3); border: 1px solid var(--line-2); width: 26px; height: 26px; border-radius: 6px; line-height: 1; }
 .season-switch button:hover { border-color: var(--mute); }
-.sw-year { min-width: 46px; text-align: center; font-weight: 600; }
+.sw-year { width: 58px; height: 26px; text-align: center; font: 600 14px var(--mono); color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 0; cursor: text; transition: border-color .2s, background .2s; }
+.sw-year::-webkit-calendar-picker-indicator { display: none !important; }
+.sw-year:hover { border-color: var(--line-2); }
+.sw-year:focus { outline: none; border-color: var(--mute); background: var(--bg-3); }
+.sw-year.invalid { border-color: var(--red); animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 @media (max-width: 980px) { .top nav { display: none; } .season-switch { margin-left: auto; } }
 
 main > section { padding: 0 var(--pad); max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; }

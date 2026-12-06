@@ -53,6 +53,7 @@ async function boot() {
 
   bindDrivers(document.querySelector('main')!);
   q('.sw-prev').addEventListener('click', () => step(-1));
+  bindYearInput();
   q('.sw-next').addEventListener('click', () => step(1));
   addEventListener('keydown', (e) => {
     if ((e.target as Element).closest('input')) return;
@@ -82,6 +83,41 @@ async function boot() {
   reveal();
 }
 
+const yearInput = () => q<HTMLInputElement>('.sw-year');
+
+/** The header year is an input: type a season and press Enter (↑/↓ step, Esc cancels). */
+function bindYearInput() {
+  const input = yearInput();
+  q('#sw-years').innerHTML = years.map((y) => `<option value="${y}"></option>`).join('');
+  const current = () => String(requested || model?.season || '');
+  const commit = () => {
+    const y = Number(input.value.trim());
+    if (years.includes(y)) {
+      input.classList.remove('invalid');
+      if (y !== requested) show(y);
+      return true;
+    }
+    input.classList.remove('invalid');
+    void input.offsetWidth; // restart the shake animation
+    input.classList.add('invalid');
+    input.title = `Seasons ${years[0]}–${years[years.length - 1]}`;
+    return false;
+  };
+  input.addEventListener('focus', () => input.select());
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '').slice(0, 4);
+    input.classList.remove('invalid');
+    // Jump as soon as four digits make a valid season.
+    if (input.value.length === 4 && years.includes(Number(input.value))) commit();
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { if (commit()) input.blur(); }
+    else if (e.key === 'Escape') { input.value = current(); input.classList.remove('invalid'); input.blur(); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); requestAnimationFrame(() => input.select()); }
+  });
+  input.addEventListener('blur', () => { input.value = current(); input.classList.remove('invalid'); });
+}
+
 let requested = 0;
 function step(dir: number) {
   // Step from the season last asked for, so rapid clicks keep moving while one is still loading.
@@ -95,7 +131,7 @@ let loadToken = 0;
 async function show(year: number, initial = false): Promise<boolean> {
   const token = ++loadToken;
   requested = year;
-  q('.sw-year').textContent = String(year);
+  yearInput().value = String(year);
   q('.load-error')?.remove();
   // Only show the loading state if the fetch is not instant (cached seasons are).
   const slow = setTimeout(() => document.body.classList.add('is-loading'), 120);
@@ -132,7 +168,7 @@ async function show(year: number, initial = false): Promise<boolean> {
 }
 
 function loadError(year: number, fallback?: number) {
-  if (fallback) { q('.sw-year').textContent = String(fallback); requested = fallback; }
+  if (fallback) { yearInput().value = String(fallback); requested = fallback; }
   const box = document.createElement('div');
   box.className = 'load-error';
   box.setAttribute('role', 'alert');

@@ -72,7 +72,9 @@
       </nav>
       <div class="season-switch">
         <button class="sw-prev" aria-label="Previous season">‹</button>
-        <span class="sw-year">—</span>
+        <input class="sw-year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false"
+          aria-label="Season: type a year and press Enter" title="Type a year and press Enter" list="sw-years" value="—" />
+        <datalist id="sw-years"></datalist>
         <button class="sw-next" aria-label="Next season">›</button>
       </div>
     </header>
