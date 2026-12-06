@@ -81,7 +81,7 @@ async function show(year: number) {
   renderTeams(q('.teams'), m);
   renderTracker(q('.tracker'), m, summary);
   replay?.destroy();
-  replay = mountReplay(q('.replay'), m);
+  replay = mountReplay(q('.replay'), q('.race-tables'), m);
 }
 
 function reveal() {

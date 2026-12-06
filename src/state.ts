@@ -25,6 +25,7 @@ function paint() {
       .hl [data-d]{opacity:.12;transition:opacity .25s}
       .hl :is(${sel}){opacity:1}
       .hl :is(${sel}).line{stroke-width:3.2px}
+      .hl :is(${sel}).band{fill-opacity:.75}
     `;
   }
   document.body.classList.toggle('has-tracked', state.tracked.length > 0);

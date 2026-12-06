@@ -290,6 +290,32 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .t-nm { font-size: 12px; margin-bottom: 3px; }
 .cons-list .odd-bar { height: 6px; }
 
+/* ---------- race tables ---------- */
+.race-tables { margin-top: 48px; }
+.rt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.rt-head h4 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); font-weight: 500; }
+.rt-scroll { overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+  mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.rt-inner { position: relative; margin: 0 40px; }
+.rt-bands { position: absolute; left: 0; }
+.rt-bands .band { fill-opacity: .3; transition: opacity .25s, fill-opacity .25s; }
+.rt-table { position: absolute; top: 0; bottom: 0; transition: opacity .4s; }
+.rt-table::before { content: ''; position: absolute; inset: 0 -4px; border: 1px solid transparent; border-radius: 8px; pointer-events: none; transition: border-color .3s; }
+.rt-table.cur::before { border-color: var(--ink); }
+.rt-th { position: absolute; inset: 0 0 auto; height: 54px; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left; background: var(--bg-2); border: 0; border-radius: 6px; padding: 0 10px; }
+.rt-th:hover { background: var(--bg-3); }
+.rt-table.cur .rt-th { background: var(--ink); color: #000; }
+.rt-table.cur .rt-r { color: #0008; }
+.rt-r { font-family: var(--mono); font-size: 10px; color: var(--mute); }
+.rt-n { font-weight: 800; font-size: 14px; text-transform: uppercase; font-variation-settings: 'wdth' 75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-row { position: absolute; left: 0; right: 0; height: 24px; display: grid; grid-template-columns: 30px 1fr 38px 40px; align-items: center; padding: 0 8px; font-size: 12px; cursor: pointer; }
+.rt-row .p { font-family: var(--mono); font-size: 10px; color: var(--ink-2); }
+.rt-row .p.w { color: var(--red); font-weight: 600; }
+.rt-row .c { font-weight: 700; letter-spacing: .02em; }
+.rt-row .g { font-family: var(--mono); font-size: 10px; color: var(--ink-2); text-align: right; }
+.rt-row .t { font-family: var(--mono); font-size: 10px; color: var(--mute); text-align: right; }
+.rt-future { position: absolute; top: 0; bottom: 0; right: -40px; background: color-mix(in srgb, var(--bg) 72%, transparent); pointer-events: none; transition: left .6s cubic-bezier(.3, .8, .3, 1); }
+
 /* ---------- misc ---------- */
 .tip {
   position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0;

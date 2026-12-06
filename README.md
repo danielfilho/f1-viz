@@ -12,6 +12,7 @@ Pick a season from the champions timeline (or use ← / →). The page then show
 6. **Constructors**: a streamgraph of points per weekend, plus team totals.
 7. **Driver tracker**: track up to four drivers. They stay highlighted in every chart and across seasons, with grid-to-finish lollipops, team-mate head-to-head and a career strip. Tracked drivers are saved in the URL (`?track=hamilton,max_verstappen#2021`).
 8. **Season replay**: the championship told race by race. Live standings bars show the points each weekend added and the places gained or lost. Alongside are the podium, pole, winner, fastest lap and biggest climb, the full classification from grid to finish, and the constructors' table after each round.
+   Below the replay, **Race by race** puts every Grand Prix in its own table, ordered by race result or by championship standing. A band in each driver's colour runs from table to table. The table for the race being replayed is highlighted and scrolled to the centre. A round lasts 3 s at 1×.
 
 ## Run
 

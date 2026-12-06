@@ -1,5 +1,6 @@
 import type { SeasonModel } from '../data';
 import { esc, hideTip, showTip, state } from '../state';
+import { mountRaceTables } from './raceTables';
 
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 const ROW = 28;
@@ -9,7 +10,7 @@ const ROW = 28;
  * the race's podium and full classification, and the constructors' table after
  * each round. No simulation: every number is what happened.
  */
-export function mountReplay(el: HTMLElement, m: SeasonModel) {
+export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonModel) {
   const n = m.races.length;
   let cur = 0;
   let timer: number | null = null;
@@ -57,7 +58,7 @@ export function mountReplay(el: HTMLElement, m: SeasonModel) {
     if (cur >= n - 1) cur = -1;
     stop();
     $('.b-play').textContent = '❚❚ Pause';
-    timer = window.setInterval(() => (cur >= n - 1 ? stop() : show(cur + 1)), 1100 / speed);
+    timer = window.setInterval(() => (cur >= n - 1 ? stop() : show(cur + 1)), 3000 / speed);
     show(cur + 1);
   }
   function stop() {
@@ -138,6 +139,7 @@ export function mountReplay(el: HTMLElement, m: SeasonModel) {
       if (instant) requestAnimationFrame(() => (row!.style.transition = ''));
     });
 
+    tables.setCurrent(i, !instant);
     renderFacts(i);
     renderClassification(i);
     renderConstructors(i);
@@ -192,6 +194,7 @@ export function mountReplay(el: HTMLElement, m: SeasonModel) {
       <span class="pct">${fmt(t.cum[i])}</span></div>`).join('');
   }
 
+  const tables = mountRaceTables(tablesEl, m, (k) => { stop(); show(k); });
   show(0, true);
 
   // Start playing when the chapter scrolls into view, once.
