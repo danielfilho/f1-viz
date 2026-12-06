@@ -189,7 +189,7 @@ export function mountSimulator(el: HTMLElement, m: SeasonModel) {
       if (instant) row.style.transition = 'none';
       row.style.transform = `translateY(${k * ROW}px)`;
       const total = run.cum.get(id)![i], real = run.realCum.get(id)![i];
-      const pct = (total / maxPts) * 100;
+      const pct = (total / maxPts) * 88;
       const fill = row.querySelector<HTMLElement>('.rb-fill')!;
       fill.style.width = `${pct}%`;
       (fill.firstElementChild as HTMLElement).style.width = total ? `${(real / total) * 100}%` : '0';

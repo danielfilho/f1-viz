@@ -11,7 +11,7 @@ export function renderHero(el: HTMLElement, m: SeasonModel) {
   const distinctWinners = new Set(m.winners.filter(Boolean)).size;
   const done = m.races.length, total = m.calendar.length;
   const status = m.complete ? 'World Champion' : `Championship leader · after ${done} of ${total}`;
-  const clinch = m.clinchedAt != null
+  const clinch = m.clinchedAt != null && m.clinchedAt < total - 1
     ? `sealed it in <strong>${esc(m.races[m.clinchedAt].name)}</strong>, round ${m.clinchedAt + 1} of ${total}`
     : m.complete ? `took it down to the <strong>last race</strong>` : `has the edge with ${total - done} rounds to go`;
   const fmt = (v: number) => (Number.isInteger(v) ? v : v.toFixed(1));
@@ -23,8 +23,8 @@ export function renderHero(el: HTMLElement, m: SeasonModel) {
       <h1><span class="given">${esc(champ.given)}</span>${esc(champ.family)}</h1>
       <div class="team-line"><i style="background:${team.color}"></i>${esc(team.name)} · ${esc(champ.nat)}</div>
       <p class="lede">${esc(champ.family)} won ${champ.wins} of ${done} Grands Prix and ${clinch},
-        finishing <strong>${fmt(margin)} points</strong> clear of ${second ? esc(second.name) : 'the field'}.
-        ${distinctWinners} different drivers won a race; the lead changed hands ${m.leadChanges} time${m.leadChanges === 1 ? '' : 's'}.</p>
+        finishing <strong>${fmt(margin)} point${margin === 1 ? '' : 's'}</strong> clear of ${second ? esc(second.name) : 'the field'}.
+        ${distinctWinners} different drivers won a race; ${m.leadChanges ? `the lead changed hands ${m.leadChanges} time${m.leadChanges === 1 ? '' : 's'}` : `${esc(champ.family)} led from the first round to the last`}.</p>
     </div>
     <div class="stats">
       ${stat(fmt(champ.total), 'Points')}
@@ -73,7 +73,7 @@ export function renderTimeline(el: HTMLElement, summary: Summary, current: numbe
     b.className = 'tl-col' + (s.season === current ? ' on' : '');
     b.style.color = color;
     const code = summary.drivers[s.champ]?.code ?? '';
-    b.innerHTML = `<div class="tl-bar" style="height:${12 + share * 88}%;background:${color}"></div><span class="tl-code">${esc(code)}</span><span class="tl-y">${s.season}</span>`;
+    b.innerHTML = `<div class="tl-bar" style="height:calc((100% - 36px) * ${(12 + share * 88) / 100});background:${color}"></div><span class="tl-code">${esc(code)}</span><span class="tl-y">${s.season}</span>`;
     b.title = `${s.season} · ${summary.drivers[s.champ]?.name} · ${s.wins}/${s.races} wins${s.complete ? '' : ' (in progress)'}`;
     b.addEventListener('click', () => pick(s.season));
     el.appendChild(b);
