@@ -1,0 +1,11 @@
+/f1/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/f1/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/f1/data/*
+  Cache-Control: public, max-age=3600

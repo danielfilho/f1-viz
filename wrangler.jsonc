@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static site served at dnldnl.cc/f1. Routes run before the dnldnl-cc Worker
+  // that owns the dnldnl.cc custom domain, so only /f1 paths reach this Worker.
+  "name": "f1-viz",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist-site",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "dnldnl.cc/f1", "zone_name": "dnldnl.cc" },
+    { "pattern": "dnldnl.cc/f1/*", "zone_name": "dnldnl.cc" }
+  ]
+}

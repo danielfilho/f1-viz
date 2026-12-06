@@ -33,3 +33,11 @@ bun run data:summary                 # rebuild champions/careers summary
 ```
 
 Points are summed as awarded per race and sprint. Dropped-score rules from the early 1990s are not applied.
+
+## Deploy
+
+The site is live at **https://dnldnl.cc/f1/**. It's served by a separate `f1-viz` Cloudflare Worker that has only static assets. Two routes, `dnldnl.cc/f1` and `dnldnl.cc/f1/*`, run before the `dnldnl-cc` Worker that owns the domain, so the main site is left alone.
+
+```sh
+bun run deploy   # builds into dist-site/f1 and runs wrangler deploy
+```

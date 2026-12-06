@@ -9,16 +9,20 @@
     "preview": "vite preview",
     "data": "bun scripts/fetch-data.mjs 1990 && bun scripts/build-summary.mjs",
     "data:season": "bun scripts/fetch-data.mjs",
-    "data:summary": "bun scripts/build-summary.mjs"
+    "data:summary": "bun scripts/build-summary.mjs",
+    "build:site": "tsc --noEmit && rm -rf dist-site && vite build --outDir dist-site/f1 --emptyOutDir && cp site/_headers dist-site/_headers",
+    "deploy": "bun run build:site && wrangler deploy"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",
     "@types/topojson-client": "^3.1.5",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
   },
   "dependencies": {
     "d3": "^7.9.2",
+    "d3-transition": "^3.0.2",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }

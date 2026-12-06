@@ -1,4 +1,7 @@
 import './style.css';
+// d3-transition patches selection.prototype as a side effect; production tree-shaking drops it
+// unless it is imported explicitly.
+import 'd3-transition';
 import { buildModel, loadIndex, loadSeason, loadSummary, type SeasonModel, type Summary } from './data';
 import { bindDrivers, onChange, setTracked, state } from './state';
 import { renderHero, renderTimeline } from './sections/hero';
