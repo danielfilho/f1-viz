@@ -300,3 +300,15 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
   .reveal { opacity: 1; transform: none; }
   *, *::before { transition-duration: 0s !important; animation: none !important; }
 }
+
+@media (max-width: 700px) {
+  .strip-row, .strip-scale { grid-template-columns: 74px minmax(0, 1fr) 44px; gap: 8px; }
+  .strip-name > :not(.pos):not(b) { display: none; }
+  .strip-name { font-size: 0; }
+  .strip-name b, .strip-name .pos { font-size: 12px; }
+  .strip-total { font-size: 11px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ch-head { grid-template-columns: 1fr; }
+  .ch-num { padding-top: 0; }
+  .odds-grid { padding: 14px; }
+}

@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "data": "bun scripts/fetch-data.mjs"
+    "data": "bun scripts/fetch-data.mjs 1990 && bun scripts/build-summary.mjs",
+    "data:season": "bun scripts/fetch-data.mjs",
+    "data:summary": "bun scripts/build-summary.mjs"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",
