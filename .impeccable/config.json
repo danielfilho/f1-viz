@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/style.css"
+        ],
+        "createdAt": "2026-12-06T15:01:26.233Z",
+        "reason": "Claude: flagged lines are 3px top/bottom stripes (not side tabs) that encode team colour on race cells and driver cards"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "src/style.css"
+        ],
+        "createdAt": "2026-12-06T15:01:26.249Z",
+        "reason": "Claude: remaining hits are SVG stroke-width (not layout) and the simulator's 20-row bar-race width animation, where scaleX would distort the hatched simulated-points pattern"
+      }
+    ]
+  }
+}

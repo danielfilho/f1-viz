@@ -272,7 +272,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .odd-row { display: grid; grid-template-columns: 44px 1fr 56px; gap: 10px; align-items: center; height: 26px; font-size: 13px; }
 .odd-row b { font-weight: 700; }
 .odd-bar { height: 14px; background: var(--bg-3); border-radius: 2px; overflow: hidden; position: relative; }
-.odd-bar i { display: block; height: 100%; transition: width .6s cubic-bezier(.3, .8, .3, 1); }
+.odd-bar i { display: block; height: 100%; width: 100%; transform-origin: left; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
 .odd-row .pct { font-family: var(--mono); text-align: right; font-size: 12px; }
 .odd-row.actual b::after { content: '★'; color: var(--gold); margin-left: 4px; font-size: 10px; }
 .dist-cell { font-family: var(--mono); font-size: 9px; }

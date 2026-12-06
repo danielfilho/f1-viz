@@ -213,7 +213,7 @@ export function mountSimulator(el: HTMLElement, m: SeasonModel) {
     $('.odds-list').innerHTML = list.map(([id, n]) => {
       const d = m.byId.get(id)!, p = n / o.runs;
       return `<div class="odd-row${id === champ ? ' actual' : ''}" data-d="${id}"><b style="color:${d.color}">${esc(d.code)}</b>
-        <div class="odd-bar"><i style="width:${p * 100}%;background:${d.color}"></i></div><span class="pct">${pctFmt(p)}</span></div>`;
+        <div class="odd-bar"><i style="transform:scaleX(${p});background:${d.color}"></i></div><span class="pct">${pctFmt(p)}</span></div>`;
     }).join('') + (champ ? `<div class="sim-note" style="margin-top:10px">★ actual champion. Mean simulated points: ${list.slice(0, 3).map(([id]) => `${m.byId.get(id)!.code} ${Math.round(o.meanPts.get(id)!)}`).join(' · ')}</div>` : '');
 
     const top = [...o.meanPts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id]) => id);
