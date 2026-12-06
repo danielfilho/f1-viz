@@ -1,7 +1,7 @@
 import type { DriverModel, SeasonModel } from '../data';
 import { esc } from '../state';
 
-const COL = 184, GAP = 64, ROW = 24, HEAD = 62;
+const COL = 184, GAP = 128, ROW = 24, HEAD = 62;
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -153,12 +153,16 @@ export function mountRaceTables(el: HTMLElement, m: SeasonModel, onPick: (i: num
       t.classList.toggle('cur', k === i);
       t.classList.toggle('ahead', k > i);
     });
+    // Side margins of half the viewport let even the first and last table sit in the centre.
+    const side = Math.max(0, (scroller.clientWidth - COL) / 2);
+    inner.style.marginLeft = inner.style.marginRight = `${side}px`;
     const mask = inner.querySelector<HTMLElement>('.rt-future')!;
     mask.style.left = `${(i + 1) * (COL + GAP) - GAP / 2}px`;
-    const x = i * (COL + GAP) - (scroller.clientWidth - COL) / 2;
-    scroller.scrollTo({ left: Math.max(0, x), behavior: smooth ? 'smooth' : 'auto' });
+    mask.style.right = `${-side}px`;
+    scroller.scrollTo({ left: i * (COL + GAP), behavior: smooth ? 'smooth' : 'auto' });
   }
 
   build();
+  new ResizeObserver(() => setCurrent(cur, false)).observe(scroller);
   return { setCurrent };
 }
