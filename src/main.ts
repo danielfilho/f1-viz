@@ -6,7 +6,7 @@ import { renderMap } from './sections/map';
 import { renderBump, renderCurves } from './sections/lines';
 import { renderMatrix, renderStrips, renderTeams } from './sections/tables';
 import { renderTracker } from './sections/tracker';
-import { mountSimulator } from './sections/simulator';
+import { mountReplay } from './sections/replay';
 
 const q = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
 
@@ -14,7 +14,7 @@ let years: number[] = [];
 let summary: Summary | null = null;
 let model: SeasonModel | null = null;
 let curveMode: 'points' | 'gap' = 'points';
-let sim: ReturnType<typeof mountSimulator> | null = null;
+let replay: ReturnType<typeof mountReplay> | null = null;
 
 async function boot() {
   const [index, sum] = await Promise.all([loadIndex(), loadSummary().catch(() => null)]);
@@ -51,7 +51,6 @@ async function boot() {
     renderTracker(q('.tracker'), model, summary);
     renderCurves(q('.curves'), model, curveMode);
     renderBump(q('.bump'), model);
-    sim?.refreshPace();
     const url = new URL(location.href);
     if (state.tracked.length) url.searchParams.set('track', key); else url.searchParams.delete('track');
     history.replaceState(null, '', url);
@@ -81,8 +80,8 @@ async function show(year: number) {
   renderMatrix(q('.matrix'), m);
   renderTeams(q('.teams'), m);
   renderTracker(q('.tracker'), m, summary);
-  sim?.destroy();
-  sim = mountSimulator(q('.sim'), m);
+  replay?.destroy();
+  replay = mountReplay(q('.replay'), m);
 }
 
 function reveal() {

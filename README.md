@@ -1,6 +1,6 @@
 # F1 Atlas
 
-An interactive infographic of every Formula 1 season since 1990, with a season simulator.
+An interactive, historical infographic of every Formula 1 season since 1990.
 
 Pick a season from the champions timeline (or use ← / →). The page then shows:
 
@@ -11,10 +11,7 @@ Pick a season from the champions timeline (or use ← / →). The page then show
 5. **Results grid**: every finish, with wins, podiums, points, retirements and poles marked.
 6. **Constructors**: a streamgraph of points per weekend, plus team totals.
 7. **Driver tracker**: track up to four drivers. They stay highlighted in every chart and across seasons, with grid-to-finish lollipops, team-mate head-to-head and a career strip. Tracked drivers are saved in the URL (`?track=hamilton,max_verstappen#2021`).
-8. **Season simulator**:
-   - **Replay** animates the real season.
-   - **What if…** keeps real results up to any round and simulates the rest from pace and reliability ratings built from the real results. You can tune chaos and each driver's pace.
-   - The simulator also runs 1,500 Monte Carlo seasons for title odds and the final-position distribution.
+8. **Season replay**: the championship told race by race. Live standings bars show the points each weekend added and the places gained or lost. Alongside are the podium, pole, winner, fastest lap and biggest climb, the full classification from grid to finish, and the constructors' table after each round.
 
 ## Run
 
