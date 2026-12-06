@@ -197,12 +197,7 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
   const tables = mountRaceTables(tablesEl, m, (k) => { stop(); show(k); });
   show(0, true);
 
-  // Start playing when the chapter scrolls into view, once.
-  const io = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { io.disconnect(); if (cur === 0) setTimeout(play, 400); }
-  }, { threshold: 0.35 });
-  io.observe(el);
 
-  return { destroy() { stop(); io.disconnect(); } };
+  return { destroy() { stop(); } };
 }
 

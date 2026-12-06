@@ -63,12 +63,21 @@ export interface SeasonModel {
 }
 
 const cache = new Map<number, Promise<RawSeason>>();
+async function getJSON<T>(path: string): Promise<T> {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`${path}: ${r.status} ${r.statusText}`);
+  return r.json();
+}
 export function loadSeason(year: number) {
-  if (!cache.has(year)) cache.set(year, fetch(`data/${year}.json`).then((r) => r.json()));
+  if (!cache.has(year)) {
+    // A failed request is not cached, so Retry fetches again.
+    const p = getJSON<RawSeason>(`data/${year}.json`).catch((e) => { cache.delete(year); throw e; });
+    cache.set(year, p);
+  }
   return cache.get(year)!;
 }
-export const loadIndex = (): Promise<IndexEntry[]> => fetch('data/index.json').then((r) => r.json());
-export const loadSummary = (): Promise<Summary> => fetch('data/summary.json').then((r) => r.json());
+export const loadIndex = () => getJSON<IndexEntry[]>('data/index.json');
+export const loadSummary = () => getJSON<Summary>('data/summary.json');
 
 export interface Summary {
   seasons: { season: number; champ: string; team: string; pts: number; margin: number; wins: number; races: number; cteam: string | null; complete: boolean }[];

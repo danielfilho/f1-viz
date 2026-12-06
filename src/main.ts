@@ -16,8 +16,27 @@ let model: SeasonModel | null = null;
 let curveMode: 'points' | 'gap' = 'points';
 let replay: ReturnType<typeof mountReplay> | null = null;
 
+const bootEl = q('.boot');
+const bootMsg = (t: string) => (q('.boot-msg').textContent = t);
+
+async function start() {
+  bootEl.classList.remove('failed');
+  bootMsg('Loading season data…');
+  try {
+    await boot();
+    bootEl.classList.add('done');
+    setTimeout(() => bootEl.remove(), 600);
+  } catch (e) {
+    console.error(e);
+    bootEl.classList.add('failed');
+    bootMsg(`Couldn't load the data. ${e instanceof Error ? e.message : ''}`);
+  }
+}
+q('.boot-retry').addEventListener('click', start);
+
 async function boot() {
   const [index, sum] = await Promise.all([loadIndex(), loadSummary().catch(() => null)]);
+  bootMsg(`${index.length} seasons found · loading ${index[index.length - 1]?.season ?? ''}…`);
   summary = sum;
   years = index.map((s) => s.season);
   const fromHash = Number(location.hash.match(/^#(\d{4})/)?.[1]);
@@ -25,7 +44,9 @@ async function boot() {
   if (fromUrl) setTracked(fromUrl.split(','));
   // Default to the last finished season.
   const lastComplete = [...index].reverse().find((s) => s.done === s.races)?.season ?? years[years.length - 1];
-  await show(years.includes(fromHash) ? fromHash : lastComplete);
+  const first = years.includes(fromHash) ? fromHash : lastComplete;
+  bootMsg(`${index.length} seasons found · loading ${first}…`);
+  if (!(await show(first, true))) throw new Error(`Season ${first} failed to load.`);
 
   bindDrivers(document.querySelector('main')!);
   q('.sw-prev').addEventListener('click', () => step(-1));
@@ -58,16 +79,38 @@ async function boot() {
   reveal();
 }
 
+let requested = 0;
 function step(dir: number) {
-  if (!model) return;
-  const i = years.indexOf(model.season) + dir;
+  // Step from the season last asked for, so rapid clicks keep moving while one is still loading.
+  const i = years.indexOf(requested || model?.season || 0) + dir;
   if (i >= 0 && i < years.length) show(years[i]);
 }
 
-async function show(year: number) {
-  model = buildModel(await loadSeason(year));
-  const m = model;
+let loadToken = 0;
+
+/** Fetch and render a season. Returns false if loading failed. Only the latest request renders. */
+async function show(year: number, initial = false): Promise<boolean> {
+  const token = ++loadToken;
+  requested = year;
   q('.sw-year').textContent = String(year);
+  q('.load-error')?.remove();
+  // Only show the loading state if the fetch is not instant (cached seasons are).
+  const slow = setTimeout(() => document.body.classList.add('is-loading'), 120);
+  let raw;
+  try {
+    raw = await loadSeason(year);
+  } catch (e) {
+    if (token !== loadToken) return false;
+    console.error(e);
+    if (!initial) loadError(year, model?.season);
+    return false;
+  } finally {
+    clearTimeout(slow);
+    if (token === loadToken) document.body.classList.remove('is-loading');
+  }
+  if (token !== loadToken) return false;
+  model = buildModel(raw);
+  const m = model;
   document.title = `${year} · Formula 1 Atlas`;
   history.replaceState(null, '', `${location.search}#${year}`);
   if (summary) renderTimeline(q('.timeline'), summary, year, (y) => { show(y); scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -82,6 +125,18 @@ async function show(year: number) {
   renderTracker(q('.tracker'), m, summary);
   replay?.destroy();
   replay = mountReplay(q('.replay'), q('.race-tables'), m);
+  return true;
+}
+
+function loadError(year: number, fallback?: number) {
+  if (fallback) { q('.sw-year').textContent = String(fallback); requested = fallback; }
+  const box = document.createElement('div');
+  box.className = 'load-error';
+  box.setAttribute('role', 'alert');
+  box.innerHTML = `<span>Couldn't load the ${year} season.</span><button type="button" class="retry">Retry</button><button type="button" class="x" aria-label="Dismiss">×</button>`;
+  box.querySelector('.retry')!.addEventListener('click', () => show(year));
+  box.querySelector('.x')!.addEventListener('click', () => box.remove());
+  document.body.appendChild(box);
 }
 
 function reveal() {
@@ -89,4 +144,4 @@ function reveal() {
   document.querySelectorAll('.chapter').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
 }
 
-boot();
+start();
