@@ -1,12 +1,11 @@
 /**
  * Cross-chart highlighting. Every mark that belongs to a driver carries
  * data-d="<driverId>"; this module writes one stylesheet that dims everything
- * except the hovered or tracked drivers, so all charts follow along for free.
+ * except the tracked (clicked) drivers, so all charts follow along for free.
  */
 type Listener = () => void;
 
 export const state = {
-  hover: null as string | null,
   tracked: [] as string[],
 };
 
@@ -17,7 +16,7 @@ const style = document.createElement('style');
 document.head.appendChild(style);
 
 function paint() {
-  const on = state.hover ? [state.hover] : state.tracked;
+  const on = state.tracked;
   if (!on.length) style.textContent = '';
   else {
     const sel = on.map((d) => `[data-d="${CSS.escape(d)}"]`).join(',');
@@ -30,12 +29,6 @@ function paint() {
   }
   document.body.classList.toggle('has-tracked', state.tracked.length > 0);
   listeners.forEach((fn) => fn());
-}
-
-export function setHover(d: string | null) {
-  if (state.hover === d) return;
-  state.hover = d;
-  paint();
 }
 
 export function toggleTrack(d: string) {
@@ -53,13 +46,8 @@ export function setTracked(ds: string[]) {
   paint();
 }
 
-/** Wire hover + click-to-track on every [data-d] inside a container. */
+/** Click any [data-d] mark to track (highlight) that driver; click again to release. */
 export function bindDrivers(root: Element) {
-  root.addEventListener('pointerover', (e) => {
-    const el = (e.target as Element).closest('[data-d]');
-    setHover(el ? el.getAttribute('data-d') : null);
-  });
-  root.addEventListener('pointerleave', () => setHover(null));
   root.addEventListener('click', (e) => {
     const el = (e.target as Element).closest('[data-d]');
     if (el && !(e.target as Element).closest('[data-notrack]')) toggleTrack(el.getAttribute('data-d')!);
