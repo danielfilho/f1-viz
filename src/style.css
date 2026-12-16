@@ -286,11 +286,12 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .race-bars .rb-row { position: absolute; left: 0; right: 0; height: 24px; display: grid; grid-template-columns: 26px 20px 40px 1fr; align-items: center; gap: 8px; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
 .rb-pos { font-family: var(--mono); font-size: 11px; color: var(--mute); text-align: right; }
 .rb-code { font-weight: 700; font-size: 13px; }
-/* Helmets slide in left to right, ease-in; each starts when the one above is halfway (delay = half the duration). */
+/* Helmets slide in left to right with a strong ease-in-out (slow start, quick glide, soft landing);
+   each starts when the one above is halfway (delay = half the duration). */
 .rb-helmet { display: flex; opacity: 0; }
 .rb-helmet .helmet { display: block; }
-.race-bars.helmets-in .rb-helmet { animation: helmet-in .3s cubic-bezier(.42, 0, 1, 1) calc(var(--i, 0) * .15s) both; }
-@keyframes helmet-in { from { opacity: 0; transform: translateX(-20px); } to { opacity: .6; transform: none; } }
+.race-bars.helmets-in .rb-helmet { animation: helmet-in .24s cubic-bezier(.83, 0, .17, 1) calc(var(--i, 0) * .12s) both; }
+@keyframes helmet-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: .6; transform: none; } }
 .rb-track { position: relative; height: 18px; }
 .rb-fill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; transition: width .55s cubic-bezier(.3, .8, .3, 1); display: flex; overflow: hidden; }
 .rb-fill .real { height: 100%; background: var(--c); }
