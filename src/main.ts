@@ -56,7 +56,8 @@ async function boot() {
   bindYearInput();
   q('.sw-next').addEventListener('click', () => step(1));
   addEventListener('keydown', (e) => {
-    if ((e.target as Element).closest('input')) return;
+    // Season arrows stay out of inputs and the replay, where a stray ←/→ would swap the season mid-playback.
+    if ((e.target as Element).closest('input, #replay')) return;
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
   });

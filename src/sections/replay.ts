@@ -27,7 +27,6 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
         <input type="range" class="i-round" min="0" max="${n - 1}" step="1" value="0">
       </div>
       <dl class="facts"></dl>
-      <div class="sim-note">Use ← and → while the slider is focused to step through the season one race at a time.</div>
     </div>
     <div class="stage">
       <div class="ticker">
@@ -53,6 +52,10 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
     if (timer) { stop(); play(); }
   });
   slider.addEventListener('input', () => { stop(); show(Number(slider.value)); });
+  // No keyboard stepping: arrow keys on the slider fought with playback, so the slider is pointer-only.
+  slider.addEventListener('keydown', (e) => {
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) e.preventDefault();
+  });
 
   function play() {
     if (cur >= n - 1) cur = -1;

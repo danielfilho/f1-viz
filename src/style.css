@@ -229,7 +229,9 @@ main > section { padding: 0 var(--pad); max-width: calc(var(--max) + 2 * var(--p
 
 /* ---------- replay ---------- */
 .replay { display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
-@media (max-width: 1000px) { .replay { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) {
+  .replay { grid-template-columns: 1fr; }
+}
 .panel { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 .controls { display: flex; flex-direction: column; gap: 22px; align-self: start; position: sticky; top: 80px; }
 .ctl label { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
@@ -281,8 +283,6 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .odd-bar { height: 14px; background: var(--bg-3); border-radius: 2px; overflow: hidden; position: relative; }
 .odd-bar i { display: block; height: 100%; width: 100%; transform-origin: left; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
 .odd-row .pct { font-family: var(--mono); text-align: right; font-size: 12px; }
-.sim-note { font-size: 12px; color: var(--mute); line-height: 1.5; }
-.sim-note b { color: var(--ink-2); }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; font-size: 13px; }
 .facts dt { color: var(--mute); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; align-self: center; }
 .facts dd { margin: 0; text-align: right; font-family: var(--mono); color: var(--ink-2); }
@@ -373,4 +373,20 @@ body.is-loading .sw-year { animation: pulse 1s infinite; }
   .ch-head { grid-template-columns: 1fr; }
   .ch-num { padding-top: 0; }
   .odds-grid { padding: 14px; }
+}
+
+/* Replay controls in one column (placed last so it wins over the base .controls and .ctl rules). */
+@media (max-width: 1000px) {
+  /* One column: the controls become a compact solid bar flush under the header, so nothing scrolls through a gap. */
+  .controls {
+    top: 50px; z-index: 20; flex-direction: row; align-items: center; gap: 16px;
+    margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad);
+    border-radius: 0; border-width: 0 0 1px;
+    background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .controls .btns { flex: 0 0 auto; }
+  .controls .ctl { flex: 1; min-width: 0; }
+  .controls .ctl label { margin-bottom: 2px; }
+  .controls .facts { display: none; }
 }
