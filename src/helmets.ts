@@ -57,7 +57,7 @@ const DESIGNS: Record<string, Design> = {
 let uid = 0;
 
 /** Inline SVG of the driver's helmet, facing right (towards the name). */
-export function helmetSVG(driverId: string, teamColor: string, size = 26): string {
+export function helmetSVG(driverId: string, teamColor: string, size = 20): string {
   const d = DESIGNS[driverId] ?? { base: teamColor, stripe: W, chin: K };
   const id = `hm${uid++}`;
   // Rounded back, crown sweeping down to a chin guard that juts forward under the visor.
