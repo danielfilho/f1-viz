@@ -1,6 +1,7 @@
 import type { SeasonModel } from '../data';
 import { esc, hideTip, showTip, state } from '../state';
 import { mountRaceTables } from './raceTables';
+import { helmetSVG } from '../helmets';
 
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 const ROW = 28;
@@ -120,7 +121,9 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
         row.className = 'rb-row';
         row.dataset.d = id;
         row.style.setProperty('--c', d.color);
-        row.innerHTML = `<span class="rb-pos"></span><span class="rb-code" style="color:${d.color}">${esc(d.code)}</span>
+        // --i staggers the helmets' slide-in, top row first.
+        row.style.setProperty('--i', String(k));
+        row.innerHTML = `<span class="rb-pos"></span><span class="rb-helmet">${helmetSVG(d.id, d.color)}</span><span class="rb-code" style="color:${d.color}">${esc(d.code)}</span>
           <div class="rb-track"><div class="rb-fill"><div class="real"></div><div class="gain"></div></div><div class="rb-val"></div></div>`;
         row.style.transform = `translateY(${k * ROW}px)`;
         bars.appendChild(row);
@@ -198,10 +201,18 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
       <span class="pct">${fmt(t.cum[i])}</span></div>`).join('');
   }
 
+  // Slide the helmets in the first time the standings come into view.
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    bars.classList.add('helmets-in');
+    seen.disconnect();
+  }, { threshold: 0.15 });
+  seen.observe(bars);
+
   const tables = mountRaceTables(tablesEl, m, (k) => { stop(); show(k); });
   show(0, true);
 
 
-  return { destroy() { stop(); } };
+  return { destroy() { stop(); seen.disconnect(); } };
 }
 
