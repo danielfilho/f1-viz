@@ -32,6 +32,7 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
         <div><div class="rd"></div><div class="gp"></div><div class="where"></div></div>
         <div class="podium"></div>
       </div>
+      <div class="facts"></div>
       <div class="race-bars hl"></div>
       <div class="rounds"></div>
       <div class="odds-grid panel">
@@ -142,8 +143,31 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
     });
 
     tables.setCurrent(i, !instant);
+    renderFacts(i);
     renderClassification(i);
     renderConstructors(i);
+  }
+
+  /** The race at a glance: one row of key facts under the title. */
+  function renderFacts(i: number) {
+    const field = m.drivers.filter((d) => d.weekends[i] && d.weekends[i]!.text !== '—');
+    const pole = m.byId.get(m.poles[i] ?? '');
+    const fl = field.find((d) => d.weekends[i]!.fl);
+    const outs = field.filter((d) => !d.weekends[i]!.pos).length;
+    const leader = m.drivers.find((d) => d.standing[i] === 1)!;
+    const second = m.drivers.find((d) => d.standing[i] === 2);
+    // Biggest climb from the grid among classified finishers.
+    const climb = field.filter((d) => d.weekends[i]!.pos && d.weekends[i]!.grid)
+      .map((d) => ({ d, g: d.weekends[i]!.grid! - d.weekends[i]!.pos! })).sort((a, b) => b.g - a.g)[0];
+    const fact = (k: string, v: string) => `<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+    const who = (d?: { id: string; code: string; color: string }) => (d ? `<b data-d="${d.id}" style="color:${d.color}">${esc(d.code)}</b>` : '–');
+    $('.facts').innerHTML =
+      fact('Pole', who(pole)) +
+      fact('Winner', who(m.byId.get(m.winners[i] ?? ''))) +
+      (fl ? fact('Fastest lap', who(fl)) : '') +
+      (climb && climb.g > 0 ? fact('Best climb', `${who(climb.d)} <small>+${climb.g}</small>`) : '') +
+      fact('Starters', `${field.length} <small>· ${outs} out</small>`) +
+      fact('Leader', `${who(leader)} ${second ? `<small>+${fmt(leader.cum[i] - second.cum[i])}</small>` : ''}`);
   }
 
   function renderClassification(i: number) {
