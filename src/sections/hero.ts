@@ -1,4 +1,3 @@
-import * as d3 from 'd3';
 import type { SeasonModel, Summary } from '../data';
 import { teamColor } from '../teams';
 import { esc, ordinal } from '../state';
@@ -32,37 +31,41 @@ export function renderHero(el: HTMLElement, m: SeasonModel) {
       ${stat(champ.podiums, 'Podiums')}
       ${stat(champ.poles, 'Poles')}
       ${stat(`+${fmt(margin)}`, 'Margin')}
-      ${stat(m.teams[0] ? `<span style="color:${m.teams[0].color}">${esc(short(m.teams[0].name))}</span>` : '—', 'Constructors')}
+      ${stat(m.teams[0] ? `<span style="color:${m.teams[0].color}" title="${esc(m.teams[0].name)}">${esc(short(m.teams[0].name))}</span>` : '—', 'Constructors', '', true)}
     </div>
-    <svg class="hero-spark"></svg>
   `;
-  spark(el.querySelector('.hero-spark')!, m);
+  fitStats(el.querySelector('.stats')!);
 }
+
+/** Shrinks each `.v.fit` value until it fits its cell, and again whenever the panel resizes. */
+let fitObserver: ResizeObserver | undefined;
+function fitStats(stats: HTMLElement) {
+  const fit = () => {
+    for (const v of stats.querySelectorAll<HTMLElement>('.v.fit')) {
+      v.style.fontSize = v.style.lineHeight = '';
+      const max = parseFloat(getComputedStyle(v).fontSize);
+      // Fractional width of the text itself: scrollWidth rounds and can hide a sub-pixel overflow.
+      const range = document.createRange();
+      range.selectNodeContents(v);
+      const text = range.getBoundingClientRect().width, room = v.clientWidth;
+      if (text <= room) continue;
+      // Keep the line box at full size so the label stays level with its neighbours.
+      v.style.lineHeight = `${max}px`;
+      v.style.fontSize = `${Math.max(14, Math.floor(max * room / text * 0.98))}px`;
+    }
+  };
+  fitObserver?.disconnect();
+  fitObserver = new ResizeObserver(fit);
+  fitObserver.observe(stats);
+  refit = fit;
+}
+// Web fonts change text widths without resizing the panel, so fit again whenever one finishes loading.
+let refit = () => {};
+document.fonts?.addEventListener('loadingdone', () => refit());
 
 const short = (n: string) => n.replace(/ F1 Team| Racing| Team$/g, '').split(' ').slice(0, 2).join(' ');
-const stat = (v: string | number, k: string, small = '') =>
-  `<div class="stat"><div class="v">${v}${small ? `<small>${small}</small>` : ''}</div><div class="k">${k}</div></div>`;
-
-/** Gap between the champion and the runner-up after each round, as a filled ribbon. */
-function spark(svg: SVGSVGElement, m: SeasonModel) {
-  const w = svg.clientWidth || 1200, h = 70;
-  const [a, b] = m.drivers;
-  if (!b) return;
-  const gap = a.cum.map((v, i) => v - b.cum[i]);
-  const x = d3.scaleLinear([0, gap.length - 1], [0, w]);
-  const ext = d3.max(gap, Math.abs) || 1;
-  const y = d3.scaleLinear([-ext, ext], [h, 0]);
-  const s = d3.select(svg).attr('viewBox', `0 0 ${w} ${h}`);
-  s.append('line').attr('x1', 0).attr('x2', w).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#2f2f33');
-  const area = d3.area<number>().x((_, i) => x(i)).y0(y(0)).y1((d) => y(d)).curve(d3.curveMonotoneX);
-  const clipA = `ca${m.season}`, clipB = `cb${m.season}`;
-  s.append('clipPath').attr('id', clipA).append('rect').attr('width', w).attr('height', y(0));
-  s.append('clipPath').attr('id', clipB).append('rect').attr('y', y(0)).attr('width', w).attr('height', h - y(0));
-  s.append('path').attr('d', area(gap)).attr('fill', a.color).attr('opacity', .8).attr('clip-path', `url(#${clipA})`);
-  s.append('path').attr('d', area(gap)).attr('fill', b.color).attr('opacity', .8).attr('clip-path', `url(#${clipB})`);
-  s.append('text').attr('x', 0).attr('y', 10).attr('font-size', 10).attr('fill', '#7a7a77')
-    .text(`${a.code} ahead ▲   ▼ ${b.code} ahead — gap after each round`);
-}
+const stat = (v: string | number, k: string, small = '', fit = false) =>
+  `<div class="stat"><div class="v${fit ? ' fit' : ''}">${v}${small ? `<small>${small}</small>` : ''}</div><div class="k">${k}</div></div>`;
 
 export function renderTimeline(el: HTMLElement, summary: Summary, current: number, pick: (y: number) => void) {
   el.innerHTML = '';
