@@ -26,7 +26,6 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
         <label>Round <b class="v-round"></b></label>
         <input type="range" class="i-round" min="0" max="${n - 1}" step="1" value="0">
       </div>
-      <dl class="facts"></dl>
     </div>
     <div class="stage">
       <div class="ticker">
@@ -143,30 +142,8 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
     });
 
     tables.setCurrent(i, !instant);
-    renderFacts(i);
     renderClassification(i);
     renderConstructors(i);
-  }
-
-  function renderFacts(i: number) {
-    const field = m.drivers.filter((d) => d.weekends[i] && d.weekends[i]!.text !== '—');
-    const pole = m.byId.get(m.poles[i] ?? '');
-    const fl = field.find((d) => d.weekends[i]!.fl);
-    const outs = field.filter((d) => !d.weekends[i]!.pos).length;
-    const leader = m.drivers.find((d) => d.standing[i] === 1)!;
-    const second = m.drivers.find((d) => d.standing[i] === 2);
-    // Biggest climb from the grid among classified finishers.
-    const climb = field.filter((d) => d.weekends[i]!.pos && d.weekends[i]!.grid)
-      .map((d) => ({ d, g: d.weekends[i]!.grid! - d.weekends[i]!.pos! })).sort((a, b) => b.g - a.g)[0];
-    const fact = (k: string, v: string) => `<dt>${k}</dt><dd>${v}</dd>`;
-    const who = (d?: { id: string; code: string; color: string }) => (d ? `<b data-d="${d.id}" style="color:${d.color}">${esc(d.code)}</b>` : '–');
-    $('.facts').innerHTML =
-      fact('Pole', who(pole)) +
-      fact('Winner', who(m.byId.get(m.winners[i] ?? ''))) +
-      (fl ? fact('Fastest lap', who(fl)) : '') +
-      (climb && climb.g > 0 ? fact('Best climb', `${who(climb.d)} +${climb.g}`) : '') +
-      fact('Starters', `${field.length} · ${outs} out`) +
-      fact('Leader', `${who(leader)} ${second ? `+${fmt(leader.cum[i] - second.cum[i])}` : ''}`);
   }
 
   function renderClassification(i: number) {
