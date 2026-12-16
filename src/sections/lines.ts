@@ -55,7 +55,7 @@ export function renderCurves(el: HTMLElement, m: SeasonModel, mode: 'points' | '
   // End labels, dodged.
   const labels = shown.map((d) => ({ d, y: y(val(d, n - 1)) }));
   dodge(labels, 15, M.t, H - M.b);
-  const lab = svg.append('g').selectAll('g').data(labels).join('g').attr('class', 'end-label').attr('data-d', (l) => l.d.id)
+  const lab = svg.append('g').selectAll('g').data(labels).join('g').attr('class', 'end-label').attr('data-d', (l) => l.d.id).attr('data-tip', (l) => l.d.name)
     .attr('transform', (l) => `translate(${x(n - 1) + 10},${l.y})`);
   lab.append('circle').attr('r', 3).attr('cx', -10).attr('cy', (l) => y(val(l.d, n - 1)) - l.y).attr('fill', (l) => l.d.color);
   lab.append('text').attr('dy', '0.35em').attr('fill', (l) => l.d.color)
@@ -115,5 +115,5 @@ export function renderBump(el: HTMLElement, m: SeasonModel) {
   g.append('text').attr('x', W - M.r + 14).attr('y', (d) => y(clamp(d.standing[n - 1]))).attr('dy', '.35em')
     .attr('font-size', 12).attr('font-weight', 700).attr('fill', (d) => d.color).text((d) => `${d.family.toUpperCase()}`);
   g.append('text').attr('x', M.l - 14).attr('y', (d) => y(clamp(d.standing[0]))).attr('dy', '.35em').attr('text-anchor', 'end')
-    .attr('font-size', 11).attr('fill', (d) => d.color).text((d) => d.code);
+    .attr('font-size', 11).attr('fill', (d) => d.color).attr('data-tip', (d) => d.name).text((d) => d.code);
 }

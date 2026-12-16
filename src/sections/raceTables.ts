@@ -98,7 +98,7 @@ export function mountRaceTables(el: HTMLElement, m: SeasonModel, onPick: (i: num
         </button>` +
         s.map((x) => `<div class="rt-row" data-d="${x.d.id}" style="top:${HEAD + x.k * ROW}px">
           <span class="p${x.win ? ' w' : ''}">${esc(x.label)}</span>
-          <span class="c">${esc(x.d.code)}</span>
+          <span class="c" data-tip="${esc(x.d.name)}">${esc(x.d.code)}</span>
           <span class="g">${x.pts ? `+${fmt(x.pts)}` : ''}</span>
           <span class="t">${x.sub}</span></div>`).join('');
       t.querySelector('.rt-th')!.addEventListener('click', () => onPick(i));

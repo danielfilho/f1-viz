@@ -7,7 +7,7 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 
 export function renderTracker(el: HTMLElement, m: SeasonModel, summary: Summary | null) {
   const chips = m.drivers.map((d) =>
-    `<button class="chip${state.tracked.includes(d.id) ? ' on' : ''}" data-pick="${d.id}"><i style="background:${d.color}"></i>${esc(d.code)}</button>`).join('');
+    `<button class="chip${state.tracked.includes(d.id) ? ' on' : ''}" data-pick="${d.id}" data-tip="${esc(d.name)}"><i style="background:${d.color}"></i>${esc(d.code)}</button>`).join('');
   const tracked = state.tracked.map((id) => m.byId.get(id)).filter(Boolean) as DriverModel[];
   const missing = state.tracked.filter((id) => !m.byId.has(id));
   el.innerHTML = `<div class="picker">${chips}</div>

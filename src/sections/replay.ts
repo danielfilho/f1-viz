@@ -107,7 +107,7 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
     $('.podium').innerHTML = [pod[1], pod[0], pod[2]].map((d) => {
       if (!d) return '';
       const p = d.weekends[i]!.pos!;
-      return `<div data-d="${d.id}" style="height:${hts[p - 1]}px;background:${d.color}">${esc(d.code)}<span>P${p}</span></div>`;
+      return `<div data-d="${d.id}" data-tip="${esc(d.name)}" style="height:${hts[p - 1]}px;background:${d.color}">${esc(d.code)}<span>P${p}</span></div>`;
     }).join('');
 
     // Live standings bars: points before this round, plus what this weekend added.
@@ -123,7 +123,7 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
         row.style.setProperty('--c', d.color);
         // --i staggers the helmets' slide-in, top row first.
         row.style.setProperty('--i', String(k));
-        row.innerHTML = `<span class="rb-pos"></span><span class="rb-helmet">${helmetSVG(d.id, d.color)}</span><span class="rb-code" style="color:${d.color}">${esc(d.code)}</span>
+        row.innerHTML = `<span class="rb-pos"></span><span class="rb-helmet">${helmetSVG(d.id, d.color)}</span><span class="rb-code" data-tip="${esc(d.name)}" style="color:${d.color}">${esc(d.code)}</span>
           <div class="rb-track"><div class="rb-fill"><div class="real"></div><div class="gain"></div></div><div class="rb-val"></div></div>`;
         row.style.transform = `translateY(${k * ROW}px)`;
         bars.appendChild(row);
@@ -163,7 +163,7 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
     const climb = field.filter((d) => d.weekends[i]!.pos && d.weekends[i]!.grid)
       .map((d) => ({ d, g: d.weekends[i]!.grid! - d.weekends[i]!.pos! })).sort((a, b) => b.g - a.g)[0];
     const fact = (k: string, v: string) => `<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>`;
-    const who = (d?: { id: string; code: string; color: string }) => (d ? `<b data-d="${d.id}" style="color:${d.color}">${esc(d.code)}</b>` : '–');
+    const who = (d?: { id: string; code: string; name: string; color: string }) => (d ? `<b data-d="${d.id}" data-tip="${esc(d.name)}" style="color:${d.color}">${esc(d.code)}</b>` : '–');
     $('.facts').innerHTML =
       fact('Pole', who(pole)) +
       fact('Winner', who(m.byId.get(m.winners[i] ?? ''))) +

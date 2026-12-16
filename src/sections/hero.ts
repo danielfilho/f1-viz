@@ -77,7 +77,7 @@ export function renderTimeline(el: HTMLElement, summary: Summary, current: numbe
     b.style.color = color;
     const code = summary.drivers[s.champ]?.code ?? '';
     b.innerHTML = `<div class="tl-bar" style="height:calc((100% - 36px) * ${(12 + share * 88) / 100});background:${color}"></div><span class="tl-code">${esc(code)}</span><span class="tl-y">${s.season}</span>`;
-    b.title = `${s.season} · ${summary.drivers[s.champ]?.name} · ${s.wins}/${s.races} wins${s.complete ? '' : ' (in progress)'}`;
+    b.dataset.tip = `${summary.drivers[s.champ]?.name ?? ''} · ${s.season} · ${s.wins}/${s.races} wins${s.complete ? '' : ' (in progress)'}`;
     b.addEventListener('click', () => pick(s.season));
     el.appendChild(b);
   }

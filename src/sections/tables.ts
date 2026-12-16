@@ -33,7 +33,7 @@ export function renderStrips(el: HTMLElement, m: SeasonModel) {
       s.addEventListener('pointerleave', hideTip);
       bar.appendChild(s);
     });
-    row.innerHTML = `<div class="strip-name"><span class="pos">${d.rank}</span><b>${esc(d.code)}</b>${esc(d.family)}</div>`;
+    row.innerHTML = `<div class="strip-name"><span class="pos">${d.rank}</span><b data-tip="${esc(d.name)}">${esc(d.code)}</b>${esc(d.family)}</div>`;
     row.appendChild(bar);
     row.insertAdjacentHTML('beforeend', `<div class="strip-total">${fmt(d.total)}</div>`);
     wrap.appendChild(row);

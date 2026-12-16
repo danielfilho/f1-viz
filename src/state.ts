@@ -71,6 +71,17 @@ export function showTip(e: PointerEvent | MouseEvent, html: string) {
 }
 export const hideTip = () => (tip.style.opacity = '0');
 
+/**
+ * Any element with data-tip (every 3-letter driver code carries the driver's full name)
+ * gets the custom tooltip on hover, instead of the browser's own title tooltip.
+ */
+let tipped: Element | null = null;
+document.addEventListener('pointermove', (e) => {
+  const el = (e.target as Element).closest?.('[data-tip]');
+  if (el) { tipped = el; showTip(e, `<h5>${esc(el.getAttribute('data-tip')!)}</h5>`); }
+  else if (tipped) { tipped = null; hideTip(); }
+});
+
 export const ordinal = (n: number) => {
   const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
