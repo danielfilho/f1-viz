@@ -123,7 +123,7 @@ export function mountReplay(el: HTMLElement, tablesEl: HTMLElement, m: SeasonMod
         row.style.setProperty('--c', d.color);
         // --i staggers the helmets' slide-in, top row first.
         row.style.setProperty('--i', String(k));
-        row.innerHTML = `<span class="rb-pos"></span><span class="rb-helmet">${helmetSVG(d.id, d.color)}</span><span class="rb-code" data-tip="${esc(d.name)}" style="color:${d.color}">${esc(d.code)}</span>
+        row.innerHTML = `<span class="rb-pos"></span><span class="rb-helmet">${helmetSVG(d.id, d.color, m.season)}</span><span class="rb-code" data-tip="${esc(d.name)}" style="color:${d.color}">${esc(d.code)}</span>
           <div class="rb-track"><div class="rb-fill"><div class="real"></div><div class="gain"></div></div><div class="rb-val"></div></div>`;
         row.style.transform = `translateY(${k * ROW}px)`;
         bars.appendChild(row);
