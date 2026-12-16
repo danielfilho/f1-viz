@@ -48,6 +48,7 @@ const DESIGNS: Record<string, Design> = {
   gasly: { base: W, crown: '#0c2c84', stripe: R },
   ocon: { base: '#ff2fa3', crown: W, stripe: '#1d4fb8' },
   piastri: { base: N, crown: W, stripe: '#ff8000' },
+  tsunoda: { base: W, stripe: R, chin: K },
   albon: { base: K, crown: '#2a5bd7', stripe: W },
   stroll: { base: W, crown: R, stripe: K },
   antonelli: { base: W, crown: '#00d2be', stripe: K },
